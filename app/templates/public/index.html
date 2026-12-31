@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-bottom">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">By the Founder, for the Founder</span>
+      <h1 class="h1" id="hero-title">Ten ventures. One ecosystem.</h1>
+
+      <!-- Hero intro (the canonical definition still lives in the meta description and Schema.org data) -->
+      <p class="lead">
+        Most founders waste half their runway stitching together ten different agencies that don’t talk to each other. We fixed that. Backed by 50 core specialists, 1,000+ team members trained nationwide, and a track record of 100+ startups built and scaled, we turn ambitious ideas into investment-ready companies.
+      </p>
+      <p class="label" style="margin-top:18px;color:#cfccc4">Innovate · Build · Grow</p>
+
+      <div class="hero-cta">
+        <a href="/ventures" class="btn btn-light">Explore the 10 Divisions <span class="arrow">→</span></a>
+        <a href="/about" class="btn btn-ghost">Our Story &amp; Internship Cohorts</a>
+      </div>
+    </div>
+    <div class="wrap"><div class="hero-hint"><span>Move your cursor · Click to scatter</span><span>BELVO VENTURES GROUP · Mumbai</span></div></div>
+  </div>
+</section>
+
+<!-- Key facts strip -->
+<section class="section tight" aria-label="Key facts">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>2022</b><span>Founded (14 Feb)</span></div>
+      <div class="stat"><b>Mumbai</b><span>Headquarters (India)</span></div>
+      <div class="stat"><b>10</b><span>Specialized Divisions</span></div>
+      <div class="stat"><b>50</b><span>Team Members</span></div>
+      <div class="stat"><b>1,000+</b><span>Interns Trained</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Division marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {% for _ in range(2) %}
+    <div class="marquee-group">
+      {% for v in ventures %}<span>{{ v.name }}</span><i>✦</i>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- 01 / The group -->
+<section class="section">
+  <div class="wrap split">
+    <div class="section-head reveal" style="margin:0">
+      <span class="label">01 / The Group</span>
+      <h2 class="h2">Started as freelance work. Grew into a group.</h2>
+    </div>
+    <div class="reveal">
+      <p class="lead">
+        Belvo Ventures Group began on 14 February 2022 in Mumbai. It started as freelance work, and as founder Hrishikesh built a network of founders, professionals and clients, it grew into a group of ventures.
+      </p>
+      <p class="muted">
+        Each venture is a division of Belvo that covers a specific business need, from marketing and funding to software and social impact. Our goal is building a stronger ecosystem for founders.
+      </p>
+      <p style="margin-top:28px"><a href="/about" class="link-arrow">Read the full story <span class="arrow">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 / Divisions -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="label">02 / Unified Corporate Ecosystem</span>
+      <h2 class="h2">Ten divisions.<br>One purpose.</h2>
+      <p class="lead muted">Each venture is a specialized division of Belvo Ventures Group operating under one entity, addressing specific business requirements for founders and enterprises.</p>
+    </div>
+
+  </div>
+
+  <!-- Divisions: each one grows out of the dot box into a full-screen slide as you scroll (the page never pins) -->
+  <div class="xslides" data-xslides>
+    <div class="dotbox-rail" aria-hidden="true"><canvas class="dotbox"></canvas></div>
+    {% for v in ventures %}
+    {% set a = art[v.slug] if art is defined and v.slug in art else {} %}
+    <article class="xslide">
+      <div class="xpanel"{% if a.bg or a.mark %} data-art="{{ a.bg or a.mark }}"{% endif %}>
+        {% if a.bg or a.mark %}<canvas class="xart" aria-hidden="true"></canvas>{% endif %}
+        <div class="wrap xpanel-inner">
+          <span class="xnum">{{ '%02d' % loop.index }} <small>/ {{ '%02d' % loop.length }}</small></span>
+          <span class="xsector">{{ v.sector }}</span>
+          <div class="xtitle">
+            {% if a.mark %}<img class="xlogo" src="{{ a.mark }}" alt="{{ v.name }} logo" loading="lazy">{% else %}<span class="xlogo xlogo-mono" aria-hidden="true">{{ v.name[0] }}</span>{% endif %}
+            <h3 class="xname">{{ v.name }}</h3>
+          </div>
+          <p class="xone">{{ v.one_line }}</p>
+          <p class="xdesc">{{ v.description }}</p>
+          <a class="btn btn-dark" href="/ventures/{{ v.slug }}">Explore {{ v.name }} <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="wrap">
+    <p style="margin-top:36px"><a href="/ventures" class="link-arrow">View full ecosystem chart <span class="arrow">→</span></a></p>
+  </div>
+</section>
+
+<!-- 03 / Founder & internships -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="label">03 / People &amp; Programmes</span>
+      <h2 class="h2">Built by a founder.<br>Powered by learners.</h2>
+    </div>
+
+    <!-- The founder -->
+    <article class="founder reveal">
+      <div class="founder-portrait" role="img" aria-label="Hrishikesh, Founder of Belvo Ventures Group">
+        <img src="/static/img/founder.jpg" alt="Hrishikesh, Founder of Belvo Ventures Group" loading="lazy">
+        <span class="founder-tag"><b>Hrishikesh</b>Founder · Mumbai</span>
+      </div>
+
+      <div class="founder-body">
+        <span class="eyebrow">The founder</span>
+        <h3 class="founder-name">Hrishikesh</h3>
+        <p class="founder-role">Founder, Belvo Ventures Group</p>
+        <p class="founder-story">
+          Belvo Ventures Group began on 14 February 2022 in Mumbai. It started as freelance work, and as founder Hrishikesh built a network of founders, professionals and clients, it grew into a group of ventures — ten divisions under one ecosystem.
+        </p>
+
+        <ol class="journey" aria-label="The Belvo journey">
+          <li><b>2022</b><span>Founded in Mumbai</span></li>
+          <li><b>Network</b><span>Founders, professionals &amp; clients</span></li>
+          <li><b>10</b><span>Specialized divisions</span></li>
+          <li><b>1,000+</b><span>Interns trained</span></li>
+        </ol>
+
+        <div class="meta-row" style="margin-top:34px">
+          <span class="pill ok">Verified Founder Profile</span>
+          <a href="/leadership" class="link-arrow">Read leadership profile <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- The people: every dot is one intern -->
+    <article class="crew reveal">
+      <div class="crew-copy">
+        <span class="label">The people behind Belvo</span>
+        <h3 class="crew-title">A team of 50.<br>Over 1,000 interns trained.</h3>
+        <p class="crew-text">
+          Belvo runs structured internship batches for learners from across India. More than 500 interns are currently part of our ongoing cohorts, with new batches opening soon, and over 1,000 interns have been trained so far.
+        </p>
+
+        <div class="crew-stats">
+          <div><b data-count="50">50</b><span>Team members</span></div>
+          <div><b data-count="500" data-suffix="+">500+</b><span>Active interns</span></div>
+          <div><b data-count="1000" data-suffix="+">1,000+</b><span>Interns trained</span></div>
+        </div>
+
+        <div class="crew-chips">
+          <span>Technical</span><span>Design</span><span>Marketing</span><span>Business</span>
+        </div>
+
+        <a href="/about" class="btn btn-light" style="margin-top:34px">Learn more about batches <span class="arrow">→</span></a>
+      </div>
+
+      <figure class="crew-field">
+        <canvas class="crowd" data-trained="1000" data-active="500" aria-hidden="true"></canvas>
+        <figcaption>
+          <span><i class="key key-trained"></i>1,000+ trained</span>
+          <span><i class="key key-active"></i>500+ in active cohorts</span>
+          <span class="crew-note">Every dot is one intern</span>
+        </figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ highlights -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="section-head reveal" style="margin:0">
+        <span class="label">04 / Authoritative Answers</span>
+        <h2 class="h2">Frequently asked questions.</h2>
+        <p class="muted">Factual answers referenced directly in Schema.org FAQPage data.</p>
+        <p><a href="/faq" class="link-arrow">View all questions &amp; answers <span class="arrow">→</span></a></p>
+      </div>
+      <div class="faq reveal">
+        {% for faq in faqs[:5] %}
+        <details {% if loop.first %}open{% endif %}>
+          <summary><span>{{ faq.question }}</span></summary>
+          <div class="ans">{{ faq.answer }}</div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow">05 / Your next chapter</span>
+    <h2 class="h2">Have something bold in mind?</h2>
+    <p>Let’s bring it into reality. Start a conversation with Belvo.</p>
+    <a href="/contact" class="btn btn-dark">Get in touch with Belvo <span class="arrow">→</span></a>
+  </div>
+</section>
+{% endblock %}

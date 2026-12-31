@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body_class %}privacy-page{% endblock %}
+{% block content %}
+<main class="wrap" style="max-width:850px;padding:5rem 1.25rem">
+  <p class="eyebrow">Website information</p><h1>Privacy & Cookie Policy</h1>
+  <p>Belvo Ventures Group's website uses essential browser storage to remember your cookie preference. Essential storage supports the operation of this site.</p>
+  <h2>Optional analytics</h2><p>If you select Accept All or enable anonymous analytics in Cookie Settings, this website records the page path, a random browser identifier, and the time of the page view. It does not intentionally collect your name, email address, IP address, browser fingerprint, or precise location through this analytics feature.</p>
+  <p>Optional analytics requests are not sent until you grant consent. Select Reject Non-Essential to keep analytics disabled. You can change your choice using Cookie Settings at the bottom of the website.</p>
+  {% if ga_id %}<h2>Google Analytics</h2><p>Only after you allow analytics, this website also loads Google Analytics 4. Google then receives information about your visit, such as pages viewed, referring source, browser and device details, and sets cookies. Rejecting analytics in Cookie Settings stops further collection.</p>{% endif %}
+  <h2>Contact</h2><p>For privacy questions, contact <a href="mailto:contact@belvoventures.com">contact@belvoventures.com</a>.</p>
+  <p><small>Policy description for this site's current implementation. The organization should review it for legal completeness before production publication.</small></p>
+</main>
+{% endblock %}

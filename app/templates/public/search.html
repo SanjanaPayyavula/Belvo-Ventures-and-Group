@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "partials/page_hero.html" import page_hero %}
+
+{% block content %}
+{{ page_hero("Search", "Find", "Search", "Articles, ventures and frequently asked questions.") }}
+<section class="section">
+  <div class="wrap">
+    <form class="search-form" action="/search" method="get" role="search">
+      <input type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Search the site" aria-label="Search the site">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    {% if q %}
+      <p class="muted">{{ results|length }} result{{ "" if results|length == 1 else "s" }} for “{{ q }}”</p>
+      <div class="cards c2">
+        {% for r in results %}
+        <article class="card">
+          <span class="label">{{ r.type }}</span>
+          <h2 style="margin:14px 0 12px">{{ r.title }}</h2>
+          <p class="muted">{{ r.text }}</p>
+          <a class="text-link" href="{{ r.url }}">Open <span class="arrow">→</span></a>
+        </article>
+        {% else %}
+        <div class="card soft"><p>No results. Try a different or shorter word.</p></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

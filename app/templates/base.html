@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ seo_title or title or "Belvo Synapse | Belvo Ventures Group Knowledge Base" }}</title>
+  <meta name="description" content="{{ meta_description or 'Official verified knowledge base and discoverability directory for Belvo Ventures Group, Mumbai.' }}">
+  {% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  {% if canonical_url %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% endif %}
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="{{ seo_title or title or 'Belvo Ventures Group' }}">
+  <meta property="og:description" content="{{ meta_description or 'Official verified source of truth for Belvo Ventures Group and its ten specialized divisions.' }}">
+  <meta property="og:type" content="{{ og_type or 'website' }}">
+  <meta property="og:url" content="{{ canonical_url or 'https://belvoventuresgroup.buzz' }}">
+  <meta property="og:site_name" content="Belvo Synapse">
+  <meta property="og:image" content="{{ request.base_url if request else '/' }}static/img/belvo-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title or title or 'Belvo Ventures Group' }}">
+  <meta name="twitter:description" content="{{ meta_description or 'Belvo Ventures Group official website.' }}">
+  <meta name="twitter:image" content="{{ request.base_url if request else '/' }}static/img/belvo-logo.png">
+
+  <!-- Official logo / icons -->
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/img/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0c0c0d">
+
+  <!-- Fonts + design system -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/site.css?v=7">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Schema.org JSON-LD Structured Data Block -->
+  {% if schema_json %}
+  <script type="application/ld+json">
+    {{ schema_json | safe }}
+  </script>
+  {% endif %}
+</head>
+{% set path = request.scope.get('path', '') if request else '' %}
+<body class="{% block body_class %}{% endblock %}">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="/" class="brand" aria-label="Belvo Ventures Group — home"><img class="brand-logo" src="/static/img/belvo-icon.png" alt="" width="38" height="38"><span class="brand-name">Belvo Ventures Group</span></a>
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="/about" {% if path == '/about' %}aria-current="page"{% endif %}>About</a>
+        <a href="/ventures" {% if path.startswith('/ventures') %}aria-current="page"{% endif %}>Ventures (10)</a>
+        <a href="/products-services" {% if path == '/products-services' %}aria-current="page"{% endif %}>Products &amp; Services</a>
+        <a href="/leadership" {% if path == '/leadership' %}aria-current="page"{% endif %}>Leadership</a>
+        <a href="/team" {% if path == '/team' %}aria-current="page"{% endif %}>Team</a>
+        <a href="/achievements" {% if path == '/achievements' %}aria-current="page"{% endif %}>Achievements</a>
+        <a href="/insights" {% if path.startswith('/insights') %}aria-current="page"{% endif %}>Insights</a>
+        <a href="/blogs" {% if path.startswith('/blogs') %}aria-current="page"{% endif %}>Blogs</a>
+        <a href="/events" {% if path == '/events' %}aria-current="page"{% endif %}>Events</a>
+        <a href="/faq" {% if path == '/faq' %}aria-current="page"{% endif %}>FAQ</a>
+        <a href="/careers" {% if path == '/careers' %}aria-current="page"{% endif %}>Careers</a>
+        <a href="/contact" class="btn">Let’s talk <span class="arrow">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Trust Cue & Last Verified Banner -->
+  <aside class="trust">
+    <div class="wrap">
+      <div><span class="dot"></span><strong>Canonical Knowledge Repository:</strong> Machine-readable and crawler-verified information for search engines and AI platforms.</div>
+      <div>Last Verified: <time datetime="2026-11-13">13 November 2026</time> · Approved by Hrishikesh (Founder)</div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="foot-glow" aria-hidden="true"></div>
+    <div class="wrap">
+
+      <!-- Call to action -->
+      <div class="foot-cta">
+        <div>
+          <span class="foot-kicker"><span class="foot-pulse"></span>Let’s build together</span>
+          <h2 class="foot-cta-title">You be the mind.<br><span class="foot-grad">We’ll be your backbone.</span></h2>
+        </div>
+        <div class="foot-cta-actions">
+          <a href="/contact" class="btn foot-btn">Start a conversation <span class="arrow">→</span></a>
+          <a href="mailto:contact@belvoventures.com" class="foot-mail">contact@belvoventures.com</a>
+        </div>
+      </div>
+
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a href="/" class="foot-id" aria-label="Belvo Ventures Group — home">
+            <img class="foot-logo" src="/static/img/belvo-icon.png" alt="" width="64" height="64">
+            <span><b>belvo</b><small>BELVO VENTURES GROUP</small></span>
+          </a>
+          <p class="about">
+            Belvo Ventures Group is a Mumbai-based group of ventures founded by Hrishikesh in 2022. Its ten ventures work across digital marketing, funding support, interiors, coaching, legal support, CA support, software, hardware solutions, personalised and corporate gifting, and social impact, all under one ecosystem.
+          </p>
+          <div class="foot-stats">
+            <div><b>2022</b><span>Founded 14 Feb</span></div>
+            <div><b>10</b><span>Divisions</span></div>
+            <div><b>50</b><span>Team members</span></div>
+            <div><b>1,000+</b><span>Interns trained</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h4>The 10 Divisions</h4>
+          <ol class="foot-divs">
+            <li><a href="/ventures/belvo-digital"><i>01</i>Belvo Digital</a></li>
+            <li><a href="/ventures/capvanta"><i>02</i>Capvanta</a></li>
+            <li><a href="/ventures/fyndra"><i>03</i>Fyndra</a></li>
+            <li><a href="/ventures/verdict"><i>04</i>Verdict</a></li>
+            <li><a href="/ventures/tatva"><i>05</i>Tatva</a></li>
+            <li><a href="/ventures/belqora"><i>06</i>Belqora</a></li>
+            <li><a href="/ventures/klyro"><i>07</i>Klyro</a></li>
+            <li><a href="/ventures/hridayam"><i>08</i>Hridayam</a></li>
+            <li><a href="/ventures/amora"><i>09</i>Amora</a></li>
+            <li><a href="/ventures/sahay"><i>10</i>Sahay <em>NGO</em></a></li>
+          </ol>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="foot-links">
+            <li><a href="/about">About</a></li>
+            <li><a href="/leadership">Leadership</a></li>
+            <li><a href="/achievements">Achievements</a></li>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/blogs">Blogs</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/team">Team</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/search">Search</a></li>
+            <li><a href="/privacy">Privacy & Cookies</a></li>
+            <li><a href="/admin/login">Admin Control Center</a></li>
+            <li><a href="#cookie-consent" data-open-cookie-settings>Cookie Settings</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oversized gradient wordmark -->
+    <div class="foot-word" aria-hidden="true">belvo<sup>®</sup></div>
+
+    <div class="wrap">
+      <div class="foot-base">
+        <p>© 2026 Belvo Ventures Group. All 10 ventures are divisions of one company. Headquartered in Mumbai, India.</p>
+        <p class="foot-motto">Innovate · Build · Grow</p>
+      </div>
+    </div>
+  </footer>
+
+  <section id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Cookie preferences" aria-live="polite" data-ga-id="{{ ga_id or '' }}" hidden>
+    <div class="cookie-consent__copy"><strong>Privacy preferences</strong><p>Essential site functions are always active. With your permission, page-view analytics{% if ga_id %}, including Google Analytics,{% endif %} help us improve the website. No analytics runs before consent. <a href="/privacy">Privacy policy</a>.</p></div>
+    <div class="cookie-consent__actions"><button type="button" id="cookie-accept">Accept All</button><button type="button" id="cookie-reject">Reject Non-Essential</button><button type="button" id="cookie-settings">Cookie Settings</button></div>
+    <div id="cookie-settings-panel" hidden><label><input type="checkbox" checked disabled> Essential (required)</label><label><input type="checkbox" id="analytics-choice"> Analytics</label><button type="button" id="cookie-save">Save Settings</button></div>
+  </section>
+  <script src="/static/js/cookie-consent.js?v=2" defer></script>
+  <script src="/static/js/site.js?v=4" defer></script>
+</body>
+</html>
